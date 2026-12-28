@@ -54,6 +54,11 @@ jobs:
 npx llms-txt --docs-dir docs --output-dir public --base-url https://example.com
 ```
 
+In CI, add `--check` to the same command to compare the generated content with
+the files on disk without writing anything. It exits `0` when both outputs match,
+or `1` if either is missing or stale. Use `--no-full` to check only `llms.txt`.
+With `--json`, `staleFiles` lists the missing or outdated filenames.
+
 ```ts
 import { generateFromFiles } from 'llms-txt-action';
 
@@ -77,7 +82,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the 5-step guide to adding a new extr
 7. Add `notebook` extractor for `.ipynb` markdown cells
 8. Support glob patterns in `--ignore`
 9. Support custom section ordering via `llms.config.json`
-10. Add `--check` flag to fail CI if `llms.txt` is stale
+10. ~~Add `--check` flag to fail CI if `llms.txt` is stale~~ (implemented)
 11. Add `--max-tokens` budget truncation mode
 12. Add HTML/badge stripping option for cleaner summaries
 13. Support optional `## Optional` section per llms.txt spec

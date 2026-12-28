@@ -1,0 +1,39 @@
+{
+  "name": "llms-txt-action",
+  "version": "1.0.0",
+  "description": "Zero-dependency GitHub Action and CLI that automatically generates spec-compliant /llms.txt and /llms-full.txt from your repository docs.",
+  "type": "module",
+  "license": "MIT",
+  "author": "TDW-123",
+  "bin": {
+    "llms-txt": "./dist/cli.mjs"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": ["dist", "action.yml", "README.md", "LICENSE"],
+  "engines": { "node": ">=20.0.0" },
+  "keywords": ["llms-txt", "github-action", "ai", "llm", "documentation", "cli", "typescript", "zero-dependency"],
+  "repository": { "type": "git", "url": "git+https://github.com/TDW-123/llms-txt-action.git" },
+  "homepage": "https://github.com/TDW-123/llms-txt-action#readme",
+  "bugs": { "url": "https://github.com/TDW-123/llms-txt-action/issues" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "bench": "node scripts/bench.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0"
+  }
+}

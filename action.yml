@@ -1,0 +1,47 @@
+name: 'llms-txt-action'
+description: 'Automatically generate spec-compliant /llms.txt and /llms-full.txt files from repository docs and markdown.'
+author: 'TDW-123'
+branding:
+  icon: 'file-text'
+  color: 'blue'
+inputs:
+  docs-dir:
+    description: 'Directory to scan for documentation files (relative to workspace root).'
+    required: false
+    default: '.'
+  output-dir:
+    description: 'Directory where llms.txt and llms-full.txt will be written.'
+    required: false
+    default: '.'
+  base-url:
+    description: 'Base URL for generated links (e.g. https://github.com/owner/repo/blob/main).'
+    required: false
+    default: ''
+  title:
+    description: 'Override project title in llms.txt header.'
+    required: false
+    default: ''
+  description:
+    description: 'Override summary blockquote in llms.txt header.'
+    required: false
+    default: ''
+  include-full:
+    description: 'Whether to emit llms-full.txt alongside llms.txt.'
+    required: false
+    default: 'true'
+  ignore:
+    description: 'Comma-separated directory/file patterns to ignore.'
+    required: false
+    default: 'node_modules,dist,.git,coverage'
+outputs:
+  llms-txt-path:
+    description: 'Path to the generated llms.txt file.'
+  llms-full-path:
+    description: 'Path to the generated llms-full.txt file (empty if disabled).'
+  document-count:
+    description: 'Number of documentation entries indexed.'
+  estimated-tokens:
+    description: 'Estimated total LLM token count of llms-full.txt.'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

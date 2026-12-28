@@ -43,5 +43,5 @@ outputs:
   estimated-tokens:
     description: 'Estimated total LLM token count of llms-full.txt.'
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'dist/index.js'
